@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jingjing.hidns.cc · 已上线</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0f172a; color: #e2e8f0; }
+  .card { text-align: center; padding: 2.5rem 2rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .6rem; }
+  p { color: #94a3b8; margin: .3rem 0; }
+  .ok { color: #4ade80; font-weight: 600; }
+  #clock { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>jingjing.hidns.cc</h1>
+    <p class="ok">站点已上线，HTTPS 正常工作中</p>
+    <p>这是张龙的个人域名落点页，后续会慢慢往上加东西。</p>
+    <p>现在时间：<span id="clock">--</span></p>
+  </div>
+<script>
+  function tick() {
+    document.getElementById('clock').textContent =
+      new Date().toLocaleString('zh-CN', { hour12: false });
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
