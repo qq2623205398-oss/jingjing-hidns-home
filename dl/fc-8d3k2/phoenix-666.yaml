@@ -1,0 +1,43 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
+  fallback:
+    - https://dns.cloudflare.com/dns-query
+    - 1.1.1.1
+
+proxies:
+  - name: "phoenix-666"
+    type: vless
+    server: fh.iping.ggff.net
+    port: 443
+    uuid: 9e795e84-f01a-455c-8ae0-7b93f40eb14a
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: iping.ggff.net
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: Lp9g-RXX1BLWGcy6dCcwHi7Bo40KMEq1XCukYjfU8kE
+      short-id: d552
+
+proxy-groups:
+  - name: "手动选择"
+    type: select
+    proxies:
+      - phoenix-666
+      - DIRECT
+
+rules:
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,手动选择
